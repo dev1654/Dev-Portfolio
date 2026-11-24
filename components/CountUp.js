@@ -2,10 +2,22 @@
 import { useState, useEffect } from 'react'
 
 export default function CountUp({ to, decimals = 0, suffix = '', duration = 1400, delay = 0, inView = false }) {
-  const [value, setValue] = useState(0)
+  // Start at the real value so the server-rendered HTML (what Google and
+  // link previews read) shows the actual number instead of "0".
+  const [value, setValue] = useState(to)
+
+  // Once on the client, drop to 0 so the count-up animation can play.
+  useEffect(() => {
+    if (!inView) setValue(0)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [])
 
   useEffect(() => {
     if (!inView) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setValue(to)
+      return
+    }
     let raf
     const timer = setTimeout(() => {
       const startTime = performance.now()
