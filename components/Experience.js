@@ -124,16 +124,15 @@ export default function Experience() {
         top:           '-30px',
         right:         '40px',
         fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
         fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
+        fontWeight:    600,
         color:         'var(--accent)',
         opacity:       0.04,
         lineHeight:    1,
         pointerEvents: 'none',
         userSelect:    'none',
       }}>
-        03
+        02
       </div>
 
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -147,12 +146,12 @@ export default function Experience() {
         >
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
           }}>
-            03 / Experience
+            02 / Experience
           </span>
           <div style={{ width: '80px', height: '1px', background: 'var(--accent)', opacity: 0.3 }} />
           <span className="unlock-indicator">Area Unlocked</span>
@@ -188,7 +187,7 @@ export default function Experience() {
               onClick={() => setActiveTab(tab.id)}
               style={{
                 fontFamily:    'var(--font-mono)',
-                fontSize:      '10px',
+                fontSize:      '11px',
                 letterSpacing: '0.14em',
                 textTransform: 'uppercase',
                 padding:       '9px 20px',
@@ -229,7 +228,6 @@ export default function Experience() {
                 <div>
                   <div style={{
                     fontFamily:   'var(--font-display)',
-                    fontStyle:    'italic',
                     fontSize:     'clamp(40px, 4.4vw, 60px)',
                     fontWeight:   600,
                     color:        'var(--accent)',
@@ -240,7 +238,7 @@ export default function Experience() {
                   </div>
                   <div style={{
                     fontFamily:    'var(--font-mono)',
-                    fontSize:      '10px',
+                    fontSize:      '11px',
                     color:         'var(--muted)',
                     letterSpacing: '0.08em',
                     lineHeight:    1.9,
@@ -252,7 +250,7 @@ export default function Experience() {
                       display:       'inline-block',
                       marginTop:     '14px',
                       fontFamily:    'var(--font-mono)',
-                      fontSize:      '9px',
+                      fontSize:      '11px',
                       letterSpacing: '0.12em',
                       textTransform: 'uppercase',
                       padding:       '4px 10px',
@@ -281,22 +279,21 @@ export default function Experience() {
                   {/* Company line — only for non-tree entries */}
                   {!exp.isTree && (
                     <div style={{
-                      fontFamily:    'var(--font-mono)',
-                      fontSize:      '12px',
-                      color:         'var(--subtext)',
-                      letterSpacing: '0.04em',
-                      marginBottom:  '5px',
+                      fontFamily:    'var(--font-body)',
+                      fontSize:      '16px',
+                      fontWeight:    500,
+                      color:         'var(--text)',
+                      marginBottom:  '4px',
                     }}>
                       {exp.company}
                     </div>
                   )}
 
-                  {/* Type + location — consistent mono muted for all entries */}
+                  {/* Type + location — same font as the bullet points, muted */}
                   <div style={{
-                    fontFamily:    'var(--font-mono)',
-                    fontSize:      '11px',
+                    fontFamily:    'var(--font-body)',
+                    fontSize:      '14px',
                     color:         'var(--muted)',
-                    letterSpacing: '0.05em',
                     marginBottom:  '28px',
                   }}>
                     {exp.type} · {exp.location}
@@ -322,7 +319,7 @@ export default function Experience() {
                             fontFamily:   'var(--font-display)',
                             fontSize:     'clamp(16px, 1.8vw, 22px)',
                             fontWeight:   600,
-                            color:        tr.current ? 'var(--heading)' : 'var(--subtext)',
+                            color:        tr.current ? 'var(--heading)' : 'var(--text)',
                             lineHeight:   1.2,
                             marginBottom: '4px',
                           }}>
@@ -331,7 +328,7 @@ export default function Experience() {
                               <span style={{
                                 marginLeft:    '10px',
                                 fontFamily:    'var(--font-mono)',
-                                fontSize:      '8px',
+                                fontSize:      '11px',
                                 color:         'var(--bg)',
                                 background:    'var(--accent)',
                                 padding:       '2px 7px',
@@ -343,7 +340,7 @@ export default function Experience() {
                           </div>
                           <div style={{
                             fontFamily:    'var(--font-mono)',
-                            fontSize:      '10px',
+                            fontSize:      '11px',
                             color:         'var(--muted)',
                             letterSpacing: '0.06em',
                             marginBottom:  '14px',
@@ -353,8 +350,8 @@ export default function Experience() {
                           <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '10px' }}>
                             {tr.bullets.map((b, bi) => (
                               <li key={bi} style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
-                                <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '14px', lineHeight: 1.6, flexShrink: 0 }}>—</span>
-                                <span style={{ fontSize: '14px', color: 'var(--subtext)', lineHeight: 1.75, fontWeight: 300 }}>{b}</span>
+                                <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-body)', fontSize: '14px', lineHeight: 1.6, flexShrink: 0 }}>—</span>
+                                <span style={{ fontSize: '15px', color: 'var(--text)', lineHeight: 1.75, fontWeight: 400 }}>{b}</span>
                               </li>
                             ))}
                           </ul>
@@ -367,7 +364,7 @@ export default function Experience() {
                         <li key={bi} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
                           <span style={{
                             color:      'var(--accent)',
-                            fontFamily: 'var(--font-display)',
+                            fontFamily: 'var(--font-body)',
                             fontSize:   '15px',
                             lineHeight: 1.5,
                             flexShrink: 0,
@@ -376,9 +373,9 @@ export default function Experience() {
                           </span>
                           <span style={{
                             fontSize:   '15px',
-                            color:      'var(--subtext)',
+                            color:      'var(--text)',
                             lineHeight: 1.75,
-                            fontWeight: 300,
+                            fontWeight: 400,
                           }}>
                             {bullet}
                           </span>

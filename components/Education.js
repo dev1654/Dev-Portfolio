@@ -8,7 +8,7 @@ const education = [
     id:          0,
     num:         '01',
     school:      'Humber Polytechnic',
-    degree:      'Postgraduate Diploma',
+    degree:      'Ontario Graduate Certificate',
     field:       'Information Technology Solutions',
     location:    'Toronto, Ontario, Canada',
     period:      'Sep 2024 — Apr 2026',
@@ -74,9 +74,8 @@ export default function Education() {
         top:           '-30px',
         right:         '40px',
         fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
         fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
+        fontWeight:    600,
         color:         'var(--accent)',
         opacity:       0.04,
         lineHeight:    1,
@@ -97,7 +96,7 @@ export default function Education() {
         >
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
@@ -144,19 +143,8 @@ export default function Education() {
               {/* Left rail */}
               <div>
                 <div style={{
-                  fontFamily: 'var(--font-display)',
-                  fontStyle:  'italic',
-                  fontSize:   'clamp(34px, 3.6vw, 48px)',
-                  fontWeight: 600,
-                  color:      'var(--accent)',
-                  lineHeight: 1,
-                  marginBottom: '16px',
-                }}>
-                  {edu.num}
-                </div>
-                <div style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '10px',
+                  fontSize:      '11px',
                   color:         'var(--muted)',
                   letterSpacing: '0.08em',
                   lineHeight:    1.9,
@@ -168,7 +156,7 @@ export default function Education() {
                   display:       'inline-block',
                   marginTop:     '14px',
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '9px',
+                  fontSize:      '11px',
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
                   padding:       '4px 10px',
@@ -193,19 +181,18 @@ export default function Education() {
                   {edu.school}
                 </h3>
                 <div style={{
-                  fontFamily:    'var(--font-mono)',
-                  fontSize:      '12px',
-                  color:         'var(--subtext)',
-                  letterSpacing: '0.04em',
-                  marginBottom:  '6px',
+                  fontFamily:    'var(--font-body)',
+                  fontSize:      '16px',
+                  fontWeight:    500,
+                  color:         'var(--text)',
+                  marginBottom:  '4px',
                 }}>
                   {edu.degree} — {edu.field}
                 </div>
                 <div style={{
-                  fontFamily:    'var(--font-mono)',
-                  fontSize:      '11px',
+                  fontFamily:    'var(--font-body)',
+                  fontSize:      '14px',
                   color:         'var(--muted)',
-                  letterSpacing: '0.05em',
                   marginBottom:  '28px',
                 }}>
                   {edu.location}
@@ -214,15 +201,15 @@ export default function Education() {
                 <ul style={{ listStyle: 'none', display: 'flex', flexDirection: 'column', gap: '12px', marginBottom: '28px' }}>
                   {edu.highlights.map((h, idx) => (
                     <li key={idx} style={{ display: 'flex', gap: '16px', alignItems: 'flex-start' }}>
-                      <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-display)', fontSize: '15px', lineHeight: 1.5, flexShrink: 0 }}>—</span>
-                      <span style={{ fontSize: '14px', color: 'var(--subtext)', lineHeight: 1.7, fontWeight: 300 }}>{h}</span>
+                      <span style={{ color: 'var(--accent)', fontFamily: 'var(--font-body)', fontSize: '15px', lineHeight: 1.5, flexShrink: 0 }}>—</span>
+                      <span style={{ fontSize: '15px', color: 'var(--text)', lineHeight: 1.75, fontWeight: 400 }}>{h}</span>
                     </li>
                   ))}
                 </ul>
 
                 <div style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '9px',
+                  fontSize:      '11px',
                   color:         'var(--muted)',
                   letterSpacing: '0.18em',
                   textTransform: 'uppercase',
@@ -232,8 +219,8 @@ export default function Education() {
                 </div>
                 <div style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '10.5px',
-                  color:         'var(--subtext)',
+                  fontSize:      '11px',
+                  color:         'var(--text)',
                   letterSpacing: '0.04em',
                   lineHeight:    2,
                 }}>
@@ -265,7 +252,7 @@ export default function Education() {
           }}>
             <span style={{
               fontFamily:    'var(--font-mono)',
-              fontSize:      '10px',
+              fontSize:      '11px',
               color:         'var(--muted)',
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
@@ -311,8 +298,8 @@ export default function Education() {
                 </div>
                 <div style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '10.5px',
-                  color:         'var(--subtext)',
+                  fontSize:      '11px',
+                  color:         'var(--text)',
                   letterSpacing: '0.04em',
                 }}>
                   {cert.skills.map((s, si) => (
@@ -327,7 +314,6 @@ export default function Education() {
               </div>
               <div className="cert-issuer-mark" style={{
                 fontFamily: 'var(--font-display)',
-                fontStyle:  'italic',
                 fontSize:   '30px',
                 color:      'var(--accent)',
                 opacity:    0.25,

@@ -6,14 +6,6 @@ export default function NotFound() {
   const [pressed, setPressed] = useState(false)
 
   useEffect(() => {
-    document.documentElement.setAttribute('data-theme', 'dark')
-    return () => {
-      const saved = localStorage.getItem('dp-theme-v2') || 'light'
-      document.documentElement.setAttribute('data-theme', saved)
-    }
-  }, [])
-
-  useEffect(() => {
     const handler = () => {
       if (pressed) return
       setPressed(true)

@@ -42,15 +42,14 @@ export default function About() {
   return (
     <section id="about" ref={ref} style={{ padding: '140px 60px', position: 'relative', overflow: 'hidden' }}>
 
-      {/* Watermark — serif italic, top right */}
+      {/* Watermark — top right */}
       <div style={{
         position:      'absolute',
         top:           '-30px',
         right:         '40px',
         fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
         fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
+        fontWeight:    600,
         color:         'var(--accent)',
         opacity:       0.05,
         lineHeight:    1,
@@ -71,7 +70,7 @@ export default function About() {
         }}>
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
@@ -108,7 +107,7 @@ export default function About() {
                   <div style={{
                     fontFamily:    'var(--font-display)',
                     fontSize:      'clamp(38px, 4vw, 56px)',
-                    fontWeight:    700,
+                    fontWeight:    600,
                     color:         'var(--accent)',
                     lineHeight:    1,
                     minWidth:      '96px',
@@ -117,7 +116,7 @@ export default function About() {
                   </div>
                   <div style={{
                     fontFamily:    'var(--font-mono)',
-                    fontSize:      '10px',
+                    fontSize:      '11px',
                     color:         'var(--muted)',
                     letterSpacing: '0.15em',
                     textTransform: 'uppercase',
@@ -140,7 +139,7 @@ export default function About() {
                 top:           '-9px',
                 left:          '14px',
                 fontFamily:    'var(--font-mono)',
-                fontSize:      '8px',
+                fontSize:      '11px',
                 color:         'var(--accent)',
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
@@ -152,20 +151,20 @@ export default function About() {
 
               <div style={{
                 fontFamily:    'var(--font-mono)',
-                fontSize:      '10px',
+                fontSize:      '11px',
                 letterSpacing: '0.08em',
                 marginBottom:  '18px',
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: '6px' }}>
                   <span style={{ color: 'var(--muted)', textTransform: 'uppercase' }}>Class</span>
-                  <span style={{ color: 'var(--subtext)' }}>Full Stack Dev</span>
+                  <span style={{ color: 'var(--text)' }}>Full Stack Dev</span>
                 </div>
                 <div style={{ display: 'flex', justifyContent: 'space-between' }}>
                   <span style={{ color: 'var(--muted)', textTransform: 'uppercase' }}>Level</span>
                   <span style={{
-                    fontFamily: 'var(--font-display)',
+                    fontFamily: 'var(--font-body)',
                     fontSize:   '18px',
-                    fontWeight: 700,
+                    fontWeight: 600,
                     color:      'var(--accent)',
                     lineHeight: 1,
                   }}>3+</span>
@@ -180,13 +179,13 @@ export default function About() {
                     display:        'flex',
                     justifyContent: 'space-between',
                     fontFamily:     'var(--font-mono)',
-                    fontSize:       '9px',
+                    fontSize:       '11px',
                     letterSpacing:  '0.1em',
                     marginBottom:   '5px',
                   }}>
                     <span style={{ color: 'var(--accent)' }}>{stat.abbr}</span>
                     <span style={{ color: 'var(--muted)' }}>{stat.label}</span>
-                    <span style={{ color: 'var(--subtext)' }}>{stat.pct}</span>
+                    <span style={{ color: 'var(--text)' }}>{stat.pct}</span>
                   </div>
                   <div style={{ height: '3px', background: 'var(--border)', borderRadius: '2px', overflow: 'hidden' }}>
                     <motion.div
@@ -203,12 +202,12 @@ export default function About() {
 
           {/* ── Right — drop-cap bio + focus index + currently ── */}
           <div>
-            <motion.p {...reveal(0.2)} className="dropcap" style={{
-              fontSize:     '17px',
+            <motion.p {...reveal(0.2)} style={{
+              fontSize:     '15px',
               color:        'var(--text)',
-              lineHeight:   1.9,
+              lineHeight:   1.75,
               marginBottom: '24px',
-              fontWeight:   300,
+              fontWeight:   400,
             }}>
               Full Stack Developer and Humber Polytechnic graduate (April 2026), specializing in
               Full Stack Development, Cloud Computing, and Machine Learning. Led a 4-person capstone
@@ -217,11 +216,11 @@ export default function About() {
             </motion.p>
 
             <motion.p {...reveal(0.28)} style={{
-              fontSize:     '16px',
-              color:        'var(--subtext)',
-              lineHeight:   1.85,
+              fontSize:     '15px',
+              color:        'var(--text)',
+              lineHeight:   1.75,
               marginBottom: '56px',
-              fontWeight:   300,
+              fontWeight:   400,
             }}>
               I spent 2.5 years at Stackss delivering full-stack products across the MERN stack —
               designing REST APIs, optimizing SQL and NoSQL data models, building automated data
@@ -233,7 +232,7 @@ export default function About() {
             <motion.div {...reveal(0.36)} style={{ marginBottom: '56px' }}>
               <div style={{
                 fontFamily:    'var(--font-mono)',
-                fontSize:      '10px',
+                fontSize:      '11px',
                 color:         'var(--muted)',
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
@@ -261,16 +260,16 @@ export default function About() {
                 >
                   <span style={{
                     fontFamily:    'var(--font-mono)',
-                    fontSize:      '10px',
+                    fontSize:      '11px',
                     color:         'var(--accent)',
                     letterSpacing: '0.1em',
                   }}>
                     0{i + 1}
                   </span>
                   <span style={{
-                    fontFamily: 'var(--font-display)',
+                    fontFamily: 'var(--font-body)',
                     fontSize:   '19px',
-                    fontWeight: 500,
+                    fontWeight: 400,
                     color:      'var(--heading)',
                   }}>
                     {item}
@@ -283,7 +282,7 @@ export default function About() {
             <motion.div {...reveal(0.44)}>
               <div style={{
                 fontFamily:    'var(--font-mono)',
-                fontSize:      '10px',
+                fontSize:      '11px',
                 color:         'var(--muted)',
                 letterSpacing: '0.2em',
                 textTransform: 'uppercase',
@@ -310,10 +309,10 @@ export default function About() {
                       animation:    item.active ? 'aboutPulse 2.5s infinite' : 'none',
                     }} />
                     <span style={{
-                      fontSize:   '14px',
+                      fontSize:   '15px',
                       color:      item.active ? 'var(--text)' : 'var(--muted)',
-                      lineHeight: 1.65,
-                      fontWeight: 300,
+                      lineHeight: 1.75,
+                      fontWeight: 400,
                     }}>
                       {item.text}
                     </span>

@@ -5,9 +5,9 @@ import Magnetic from '@/components/Magnetic'
 
 const links = [
   { label: 'About',      href: '#about' },
-  { label: 'Skills',     href: '#skills' },
   { label: 'Experience', href: '#experience' },
   { label: 'Projects',   href: '#projects' },
+  { label: 'Skills',     href: '#skills' },
   { label: 'Contact',    href: '#contact' },
 ]
 
@@ -15,8 +15,6 @@ export default function Navbar() {
   const [scrolled, setScrolled]     = useState(false)
   const [activeSection, setActive]  = useState('')
   const [scrollPct, setScrollPct]   = useState(0)
-  const [theme, setTheme]           = useState('light')
-  const [mounted, setMounted]       = useState(false)
   const [menuOpen, setMenuOpen]     = useState(false)
   const [logoEgg, setLogoEgg]       = useState(false)
   const logoTaps  = useRef(0)
@@ -37,14 +35,6 @@ export default function Navbar() {
   }
 
   useEffect(() => {
-    setMounted(true)
-    localStorage.removeItem('dp-theme')
-    const saved = localStorage.getItem('dp-theme-v2') || 'light'
-    setTheme(saved)
-    document.documentElement.setAttribute('data-theme', saved)
-  }, [])
-
-  useEffect(() => {
     const onScroll = () => {
       const scrollTop = window.scrollY
       const docHeight = document.documentElement.scrollHeight - window.innerHeight
@@ -60,13 +50,6 @@ export default function Navbar() {
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
-
-  const toggleTheme = () => {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    document.documentElement.setAttribute('data-theme', next)
-    localStorage.setItem('dp-theme-v2', next)
-  }
 
   return (
     <>
@@ -110,13 +93,13 @@ export default function Navbar() {
             animation:      'eggSlideIn 0.4s ease',
             pointerEvents:  'none',
           }}>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '8px', color: 'var(--accent)', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--accent)', letterSpacing: '0.22em', textTransform: 'uppercase', marginBottom: '8px' }}>
               Secret Unlocked
             </div>
-            <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 700, color: 'var(--heading)', marginBottom: '6px' }}>
+            <div style={{ fontFamily: 'var(--font-display)', fontSize: '22px', fontWeight: 600, color: 'var(--heading)', marginBottom: '6px' }}>
               You found me.
             </div>
-            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', color: 'var(--muted)', letterSpacing: '0.08em' }}>
+            <div style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', color: 'var(--muted)', letterSpacing: '0.08em' }}>
               +50 Curiosity XP — Achievement Unlocked
             </div>
           </div>
@@ -125,7 +108,6 @@ export default function Navbar() {
         {/* Logo */}
         <a onClick={handleLogoClick} href="#" style={{
           fontFamily: 'var(--font-display)',
-          fontStyle:  'italic',
           fontSize:   '22px',
           fontWeight: 600,
           color:      'var(--accent)',
@@ -163,32 +145,8 @@ export default function Navbar() {
           })}
         </ul>
 
-        {/* Right — theme toggle + CTA (desktop) */}
+        {/* Right — CTA (desktop) */}
         <div className="nav-desktop-right" style={{ display: 'flex', alignItems: 'center', gap: '16px' }}>
-          {mounted && (
-            <button
-              onClick={toggleTheme}
-              title={theme === 'dark' ? 'Light Mode' : 'Dark Mode'}
-              style={{
-                background:    'transparent',
-                border:        '1px solid var(--border)',
-                width:         '34px',
-                height:        '34px',
-                borderRadius:  '50%',
-                display:       'flex',
-                alignItems:    'center',
-                justifyContent:'center',
-                cursor:        'pointer',
-                fontSize:      '15px',
-                color:         'var(--subtext)',
-                transition:    'all 0.2s',
-              }}
-              onMouseEnter={e => { e.currentTarget.style.borderColor = 'var(--accent)'; e.currentTarget.style.color = 'var(--accent)' }}
-              onMouseLeave={e => { e.currentTarget.style.borderColor = 'var(--border)'; e.currentTarget.style.color = 'var(--subtext)' }}
-            >
-              {theme === 'dark' ? '☀' : '☾'}
-            </button>
-          )}
 
           <Magnetic strength={0.28} threshold={70}>
             <a
@@ -298,26 +256,6 @@ export default function Navbar() {
             >
               Let&apos;s Talk
             </a>
-            {mounted && (
-              <button
-                onClick={toggleTheme}
-                style={{
-                  background:    'transparent',
-                  border:        '1px solid var(--border)',
-                  width:         '40px',
-                  height:        '40px',
-                  borderRadius:  '50%',
-                  display:       'flex',
-                  alignItems:    'center',
-                  justifyContent:'center',
-                  cursor:        'pointer',
-                  fontSize:      '16px',
-                  color:         'var(--subtext)',
-                }}
-              >
-                {theme === 'dark' ? '☀' : '☾'}
-              </button>
-            )}
           </div>
         </div>
       )}

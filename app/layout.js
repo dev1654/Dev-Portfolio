@@ -1,3 +1,6 @@
+import '@fontsource-variable/playfair-display/wght.css'
+import '@fontsource-variable/outfit/wght.css'
+import '@fontsource/jetbrains-mono/400.css'
 import './globals.css'
 import Cursor from '@/components/Cursor'
 
@@ -35,6 +38,8 @@ export const metadata = {
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
+  themeColor: '#0A0908',
+  colorScheme: 'dark',
 }
 
 // Structured data so Google understands who this site is about.
@@ -63,7 +68,7 @@ const personJsonLd = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en-CA" data-theme="light">
+    <html lang="en-CA" data-theme="dark">
       <body>
         <script
           type="application/ld+json"

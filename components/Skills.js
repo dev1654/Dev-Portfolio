@@ -3,34 +3,31 @@
 import { useRef } from 'react'
 import { motion, useInView } from 'framer-motion'
 
-const skillGrid = [
+// Grouped to match the Technical Skills section of the resume.
+const skillGroups = [
   {
-    id: 0, num: '01', category: 'Frontend', xp: 90, level: 'Lv.9',
-    skills: ['React.js', 'Next.js', 'React Native', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS', 'Redux Toolkit', 'TanStack Query', 'Electron.js'],
+    category: 'Frontend',
+    skills: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Redux Toolkit', 'TanStack Query', 'Tailwind CSS', 'HTML / CSS', 'Vite'],
   },
   {
-    id: 1, num: '02', category: 'Backend', xp: 82, level: 'Lv.8',
-    skills: ['Node.js', 'Express.js', 'Fastify', 'FastAPI', 'Spring Boot', 'Python', 'SQL', 'REST APIs', 'Socket.io', 'JWT'],
+    category: 'Backend',
+    skills: ['Node.js', 'Express', 'Fastify', 'FastAPI', 'Spring Boot', 'REST APIs', 'WebSockets', 'JWT / OAuth2', 'Python', 'Java'],
   },
   {
-    id: 2, num: '03', category: 'Database', xp: 76, level: 'Lv.7',
-    skills: ['PostgreSQL', 'MongoDB', 'Supabase', 'Firebase', 'Prisma ORM', 'Redis', 'Room DB', 'Hibernate'],
+    category: 'Data',
+    skills: ['PostgreSQL', 'SQL Server', 'MongoDB', 'Redis', 'Prisma', 'Supabase', 'pandas', 'ETL pipelines', 'Power BI'],
   },
   {
-    id: 3, num: '04', category: 'Data & Analytics', xp: 74, level: 'Lv.7',
-    skills: ['SQL Server', 'PostgreSQL', 'Apache Spark (PySpark)', 'Pandas', 'ETL / Data Pipelines', 'Data Modeling', 'Power BI', 'Tableau'],
+    category: 'Cloud & DevOps',
+    skills: ['Docker', 'GitHub Actions', 'CI/CD', 'AWS', 'Azure', 'Vercel', 'Render', 'Git'],
   },
   {
-    id: 4, num: '05', category: 'Cloud & DevOps', xp: 68, level: 'Lv.6',
-    skills: ['AWS (EC2, S3, Lambda)', 'Docker', 'GitHub Actions', 'CI/CD', 'Vercel', 'Render', 'Git / GitHub', 'Maven'],
+    category: 'Testing & Process',
+    skills: ['Jest', 'JUnit', 'pytest', 'Postman', 'Agile / Scrum', 'Code review'],
   },
   {
-    id: 5, num: '06', category: 'AI & ML', xp: 72, level: 'Lv.7',
-    skills: ['PyTorch', 'EfficientNet-B0', 'ResNet18', 'Grad-CAM', 'HuggingFace', 'Claude API', 'Transfer Learning'],
-  },
-  {
-    id: 6, num: '07', category: 'Mobile', xp: 65, level: 'Lv.6',
-    skills: ['Kotlin', 'Room DB', 'Firebase Auth', 'Google Maps SDK', 'Retrofit', 'Material Design 3'],
+    category: 'AI & Mobile',
+    skills: ['PyTorch', 'Transfer learning', 'Grad-CAM', 'Claude API', 'React Native', 'Expo', 'Kotlin', 'Firebase'],
   },
 ]
 
@@ -40,32 +37,11 @@ export default function Skills() {
 
   return (
     <section id="skills" ref={ref} style={{
-      padding:      '140px 60px',
+      padding:      '96px 60px',
       background:   'var(--section-alt)',
       borderTop:    '1px solid var(--border)',
       borderBottom: '1px solid var(--border)',
-      position:     'relative',
-      overflow:     'hidden',
     }}>
-
-      {/* Watermark */}
-      <div style={{
-        position:      'absolute',
-        top:           '-30px',
-        right:         '40px',
-        fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
-        fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
-        color:         'var(--accent)',
-        opacity:       0.04,
-        lineHeight:    1,
-        pointerEvents: 'none',
-        userSelect:    'none',
-      }}>
-        02
-      </div>
-
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
 
         {/* Section tag */}
@@ -73,16 +49,16 @@ export default function Skills() {
           initial={{ opacity: 0, y: 20 }}
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.6 }}
-          style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '24px' }}
+          style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '20px' }}
         >
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
           }}>
-            02 / Skills
+            04 / Skills
           </span>
           <div style={{ width: '80px', height: '1px', background: 'var(--accent)', opacity: 0.3 }} />
           <span className="unlock-indicator">Area Unlocked</span>
@@ -94,123 +70,62 @@ export default function Skills() {
           animate={inView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.7, delay: 0.08 }}
           style={{
-            fontFamily:   'var(--font-display)',
-            fontSize:     'clamp(42px, 5vw, 68px)',
-            fontWeight:   600,
-            color:        'var(--heading)',
-            lineHeight:   1.05,
-            marginBottom: '72px',
+            fontSize:     'clamp(32px, 3.6vw, 44px)',
+            marginBottom: '48px',
           }}
         >
           Tools I <em>build with.</em>
         </motion.h2>
 
-        {/* Index rows */}
-        <div style={{ borderTop: '1px solid var(--border)' }}>
-          {skillGrid.map((row, i) => (
+        {/* Compact grid — three columns on desktop, two on tablet, one on phones */}
+        <div className="skills-grid" style={{
+          display:             'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap:                 '1px',
+          background:          'var(--border)',
+          border:              '1px solid var(--border)',
+        }}>
+          {skillGroups.map((group, i) => (
             <motion.div
-              key={row.id}
-              className="skill-row"
-              initial={{ opacity: 0, y: 20, filter: 'blur(5px)' }}
-              animate={inView ? { opacity: 1, y: 0, filter: 'blur(0px)' } : {}}
-              transition={{ duration: 0.65, delay: 0.15 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
+              key={group.category}
+              initial={{ opacity: 0, y: 16 }}
+              animate={inView ? { opacity: 1, y: 0 } : {}}
+              transition={{ duration: 0.5, delay: 0.12 + i * 0.06 }}
               style={{
-                display:             'grid',
-                gridTemplateColumns: '60px 280px 1fr',
-                alignItems:          'baseline',
-                gap:                 '32px',
-                padding:             '34px 0',
-                borderBottom:        '1px solid var(--border)',
-                transition:          'background 0.3s ease, padding-left 0.3s ease',
+                background: 'var(--bg)',
+                padding:    '24px 26px',
               }}
-              onMouseEnter={e => { e.currentTarget.style.background = 'var(--card-hover)'; e.currentTarget.style.paddingLeft = '20px' }}
-              onMouseLeave={e => { e.currentTarget.style.background = 'transparent'; e.currentTarget.style.paddingLeft = '0px' }}
             >
-              {/* Index */}
-              <span style={{
+              <h3 style={{
                 fontFamily:    'var(--font-mono)',
                 fontSize:      '11px',
                 color:         'var(--accent)',
-                letterSpacing: '0.1em',
+                letterSpacing: '0.16em',
+                textTransform: 'uppercase',
+                lineHeight:    1.4,
+                marginBottom:  '12px',
               }}>
-                {row.num}
-              </span>
-
-              {/* Category + XP bar */}
-              <div>
-                <span style={{
-                  fontFamily: 'var(--font-display)',
-                  fontSize:   'clamp(24px, 2.8vw, 36px)',
-                  fontWeight: 600,
-                  color:      'var(--heading)',
-                  lineHeight: 1.1,
-                  display:    'block',
-                }}>
-                  {row.category}
-                </span>
-                <div style={{ marginTop: '10px' }}>
-                  <div style={{
-                    width:        '120px',
-                    height:       '3px',
-                    background:   'var(--border)',
-                    borderRadius: '2px',
-                    overflow:     'hidden',
-                  }}>
-                    <motion.div
-                      initial={{ width: '0%' }}
-                      animate={inView ? { width: row.xp + '%' } : { width: '0%' }}
-                      transition={{ duration: 1.3, delay: 0.3 + i * 0.09, ease: [0.22, 1, 0.36, 1] }}
-                      style={{
-                        height:     '100%',
-                        background: 'var(--accent)',
-                        borderRadius: '2px',
-                      }}
-                    />
-                  </div>
-                  <div style={{
-                    fontFamily:    'var(--font-mono)',
-                    fontSize:      '9px',
-                    color:         'var(--accent)',
-                    letterSpacing: '0.12em',
-                    marginTop:     '6px',
-                    opacity:       0.8,
-                  }}>
-                    {row.level} · {row.xp} XP
-                  </div>
-                </div>
-              </div>
-
-              {/* Skills — quiet inline list */}
-              <span style={{
-                fontFamily:    'var(--font-mono)',
-                fontSize:      '11.5px',
-                color:         'var(--subtext)',
-                letterSpacing: '0.04em',
-                lineHeight:    2.1,
+                {group.category}
+              </h3>
+              <p style={{
+                fontSize:   '15px',
+                lineHeight: 1.75,
+                color:      'var(--text)',
               }}>
-                {row.skills.map((skill, si) => (
-                  <span key={skill}>
-                    <span style={{ whiteSpace: 'nowrap' }}>{skill}</span>
-                    {si < row.skills.length - 1 && (
-                      <span style={{ color: 'var(--accent)', opacity: 0.5 }}>{' · '}</span>
-                    )}
-                  </span>
-                ))}
-              </span>
+                {group.skills.join(' · ')}
+              </p>
             </motion.div>
           ))}
         </div>
       </div>
 
       <style>{`
-        @media (max-width: 900px) {
-          .skill-row {
-            grid-template-columns: 40px 1fr !important;
-            gap: 16px !important;
-          }
-          .skill-row > span:last-child {
-            grid-column: 2;
-          }
+        @media (max-width: 1000px) {
+          .skills-grid { grid-template-columns: repeat(2, 1fr) !important; }
+        }
+        @media (max-width: 600px) {
+          .skills-grid { grid-template-columns: 1fr !important; }
+          .skills-grid > div { padding: 18px 20px !important; }
         }
       `}</style>
     </section>

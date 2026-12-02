@@ -49,7 +49,7 @@ export default function Contact() {
 
   const labelStyle = {
     fontFamily:    'var(--font-mono)',
-    fontSize:      '10px',
+    fontSize:      '11px',
     color:         'var(--muted)',
     letterSpacing: '0.15em',
     textTransform: 'uppercase',
@@ -72,9 +72,8 @@ export default function Contact() {
         top:           '-30px',
         right:         '40px',
         fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
         fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
+        fontWeight:    600,
         color:         'var(--accent)',
         opacity:       0.03,
         lineHeight:    1,
@@ -95,7 +94,7 @@ export default function Contact() {
         >
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
@@ -127,10 +126,10 @@ export default function Contact() {
           animate={inView ? { opacity: 1 } : {}}
           transition={{ delay: 0.2 }}
           style={{
-            fontSize:     '17px',
-            color:        'var(--subtext)',
-            lineHeight:   1.7,
-            fontWeight:   300,
+            fontSize:     '15px',
+            color:        'var(--text)',
+            lineHeight:   1.75,
+            fontWeight:   400,
             marginBottom: '64px',
             maxWidth:     '500px',
           }}
@@ -148,8 +147,7 @@ export default function Contact() {
           style={{
             display:      'inline-block',
             fontFamily:   'var(--font-display)',
-            fontStyle:    'italic',
-            fontWeight:   500,
+            fontWeight:   600,
             fontSize:     'clamp(22px, 3.6vw, 48px)',
             color:        'var(--accent)',
             lineHeight:   1.2,
@@ -221,7 +219,7 @@ export default function Contact() {
                 >
                   <span style={{
                     fontFamily:    'var(--font-mono)',
-                    fontSize:      '9px',
+                    fontSize:      '11px',
                     color:         'var(--muted)',
                     letterSpacing: '0.15em',
                     textTransform: 'uppercase',
@@ -237,8 +235,8 @@ export default function Contact() {
                       rel="noopener noreferrer"
                       style={{
                         fontFamily:   'var(--font-body)',
-                        fontSize:     '14px',
-                        color:        'var(--subtext)',
+                        fontSize:     '15px',
+                        color:        'var(--text)',
                         flex:         1,
                         textAlign:    'right',
                         transition:   'color 0.2s',
@@ -246,15 +244,15 @@ export default function Contact() {
                         overflowWrap: 'anywhere',
                       }}
                       onMouseEnter={e => e.currentTarget.style.color = 'var(--accent)'}
-                      onMouseLeave={e => e.currentTarget.style.color = 'var(--subtext)'}
+                      onMouseLeave={e => e.currentTarget.style.color = 'var(--text)'}
                     >
                       {link.value} ↗
                     </a>
                   ) : (
                     <span style={{
                       fontFamily: 'var(--font-body)',
-                      fontSize:   '14px',
-                      color:      'var(--subtext)',
+                      fontSize:   '15px',
+                      color:      'var(--text)',
                       flex:       1,
                       textAlign:  'right',
                     }}>
@@ -303,8 +301,8 @@ export default function Contact() {
                 <p style={{
                   fontFamily: 'var(--font-body)',
                   fontSize:   '15px',
-                  color:      'var(--subtext)',
-                  lineHeight: 1.6,
+                  color:      'var(--text)',
+                  lineHeight: 1.75,
                 }}>
                   Thanks for reaching out! I&apos;ll get back to you within 24 hours.
                 </p>
@@ -351,7 +349,7 @@ export default function Contact() {
                     padding:       '16px 32px',
                     fontFamily:    'var(--font-body)',
                     fontSize:      '14px',
-                    fontWeight:    700,
+                    fontWeight:    600,
                     letterSpacing: '0.1em',
                     textTransform: 'uppercase',
                     color:         'var(--bg)',
@@ -371,7 +369,7 @@ export default function Contact() {
 
       <style>{`
         @keyframes contactPulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.75); } }
-        input::placeholder, textarea::placeholder { color: var(--muted); font-family: 'Outfit', sans-serif; }
+        input::placeholder, textarea::placeholder { color: var(--muted); font-family: var(--font-body); }
       `}</style>
     </section>
   )

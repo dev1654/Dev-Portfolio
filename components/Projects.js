@@ -22,7 +22,7 @@ const projects = [
     live:         null,
     year:         '2026',
     association:  'Humber Polytechnic',
-    color:        '#E8B4B8',
+    color:        '#D4AF37',
     tag:          'Full Stack',
     achievement:  'CAPSTONE ELITE — Full Scope Delivered',
     collab:       false,
@@ -46,7 +46,7 @@ const projects = [
     live:         'https://brain-tumor-classifier-ten.vercel.app',
     year:         '2026',
     association:  'Humber Polytechnic',
-    color:        '#A78BFA',
+    color:        '#D4AF37',
     tag:          'AI / ML',
     achievement:  'PRECISION SHOT — 98.31% Accuracy',
     collab:       false,
@@ -94,7 +94,7 @@ const projects = [
     live:         null,
     year:         '2024 – 2025',
     association:  'Personal Project',
-    color:        '#CD7F32',
+    color:        '#D4AF37',
     tag:          'Full Stack',
     achievement:  'MARKET READY — Dual Auth + Real-Time Messaging',
     collab:       false,
@@ -118,7 +118,7 @@ const projects = [
     live:         'https://chargeit-r4bp.onrender.com',
     year:         '2025',
     association:  'Collaboration',
-    color:        '#F4D87C',
+    color:        '#D4AF37',
     tag:          'Full Stack',
     achievement:  'TEAM SYNERGY — 3-Person Collaboration',
     collab:       true,
@@ -142,7 +142,7 @@ const projects = [
     live:         null,
     year:         '2026',
     association:  'Humber Polytechnic',
-    color:        '#C9A0DC',
+    color:        '#D4AF37',
     tag:          'Android',
     achievement:  'EXPLORER — Badge Reward System Built',
     collab:       false,
@@ -175,16 +175,15 @@ export default function Projects() {
         top:           '-30px',
         right:         '40px',
         fontFamily:    'var(--font-display)',
-        fontStyle:     'italic',
         fontSize:      'clamp(160px, 22vw, 320px)',
-        fontWeight:    700,
+        fontWeight:    600,
         color:         'var(--accent)',
         opacity:       0.03,
         lineHeight:    1,
         pointerEvents: 'none',
         userSelect:    'none',
       }}>
-        04
+        03
       </div>
 
       <div style={{ maxWidth: '1200px', margin: '0 auto' }}>
@@ -198,12 +197,12 @@ export default function Projects() {
         >
           <span style={{
             fontFamily:    'var(--font-mono)',
-            fontSize:      '10px',
+            fontSize:      '11px',
             color:         'var(--accent)',
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
           }}>
-            04 / Projects
+            03 / Projects
           </span>
           <div style={{ width: '80px', height: '1px', background: 'var(--accent)', opacity: 0.3 }} />
           <span className="unlock-indicator">Area Unlocked</span>
@@ -245,7 +244,7 @@ export default function Projects() {
                 onClick={() => setFilter(tag)}
                 style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '10px',
+                  fontSize:      '11px',
                   letterSpacing: '0.1em',
                   textTransform: 'uppercase',
                   padding:       '8px 16px',
@@ -309,7 +308,7 @@ export default function Projects() {
                         fontSize:   'clamp(26px, 3.6vw, 52px)',
                         fontWeight: 600,
                         lineHeight: 1.05,
-                        fontStyle:  isOpen ? 'italic' : 'normal',
+                        
                         color:      isOpen ? 'var(--accent)' : 'var(--heading)',
                         transition: 'color 0.3s',
                         whiteSpace: 'nowrap',
@@ -317,10 +316,9 @@ export default function Projects() {
                         {project.title}
                       </div>
                       <div className="proj-subtitle" style={{
-                        fontFamily:   'var(--font-display)',
-                        fontStyle:    'italic',
+                        fontFamily:   'var(--font-body)',
                         fontSize:     '15px',
-                        fontWeight:   500,
+                        fontWeight:   400,
                         color:        'var(--muted)',
                         marginTop:    '6px',
                         overflow:     'hidden',
@@ -336,7 +334,7 @@ export default function Projects() {
                   <div style={{ display: 'flex', alignItems: 'center', gap: '14px', flexShrink: 0 }}>
                     <span className="proj-tag" style={{
                       fontFamily:    'var(--font-mono)',
-                      fontSize:      '9px',
+                      fontSize:      '11px',
                       color:         project.color,
                       background:    project.color + '14',
                       border:        `1px solid ${project.color}30`,
@@ -426,9 +424,9 @@ export default function Projects() {
                         <div>
                           <p style={{
                             fontSize:     '15px',
-                            color:        'var(--subtext)',
-                            lineHeight:   1.8,
-                            fontWeight:   300,
+                            color:        'var(--text)',
+                            lineHeight:   1.75,
+                            fontWeight:   400,
                             marginBottom: '28px',
                           }}>
                             {project.description}
@@ -438,7 +436,7 @@ export default function Projects() {
                             <div style={{ marginBottom: '20px' }}>
                               <div style={{
                                 fontFamily:    'var(--font-mono)',
-                                fontSize:      '9px',
+                                fontSize:      '11px',
                                 color:         'var(--muted)',
                                 letterSpacing: '0.15em',
                                 textTransform: 'uppercase',
@@ -450,8 +448,8 @@ export default function Projects() {
                                 {project.collaborators.map(c => (
                                   <span key={c} style={{
                                     fontFamily:    'var(--font-mono)',
-                                    fontSize:      '10px',
-                                    color:         'var(--subtext)',
+                                    fontSize:      '11px',
+                                    color:         'var(--text)',
                                     background:    'var(--tag-bg)',
                                     border:        '1px solid var(--tag-border)',
                                     padding:       '3px 8px',
@@ -465,7 +463,7 @@ export default function Projects() {
 
                           <div style={{
                             fontFamily:    'var(--font-mono)',
-                            fontSize:      '9px',
+                            fontSize:      '11px',
                             color:         'var(--muted)',
                             letterSpacing: '0.15em',
                             textTransform: 'uppercase',
@@ -477,7 +475,7 @@ export default function Projects() {
                             {project.tech.map(t => (
                               <span key={t} style={{
                                 fontFamily:    'var(--font-mono)',
-                                fontSize:      '10px',
+                                fontSize:      '11px',
                                 color:         'var(--muted)',
                                 background:    'var(--tag-bg)',
                                 border:        '1px solid var(--tag-border)',
@@ -510,7 +508,7 @@ export default function Projects() {
                             <div>
                               <div style={{
                                 fontFamily:    'var(--font-mono)',
-                                fontSize:      '8px',
+                                fontSize:      '11px',
                                 color:         project.color,
                                 letterSpacing: '0.22em',
                                 textTransform: 'uppercase',
@@ -524,7 +522,6 @@ export default function Projects() {
                                 fontSize:      '11px',
                                 color:         'var(--heading)',
                                 letterSpacing: '0.06em',
-                                fontWeight:    500,
                               }}>
                                 {project.achievement}
                               </div>
@@ -533,7 +530,7 @@ export default function Projects() {
 
                           <div style={{
                             fontFamily:    'var(--font-mono)',
-                            fontSize:      '9px',
+                            fontSize:      '11px',
                             color:         project.color,
                             letterSpacing: '0.18em',
                             textTransform: 'uppercase',
@@ -555,10 +552,10 @@ export default function Projects() {
                                   ▹
                                 </span>
                                 <span style={{
-                                  fontSize:   '13px',
-                                  color:      'var(--subtext)',
-                                  lineHeight: 1.7,
-                                  fontWeight: 300,
+                                  fontSize:   '15px',
+                                  color:      'var(--text)',
+                                  lineHeight: 1.75,
+                                  fontWeight: 400,
                                 }}>
                                   {h}
                                 </span>
@@ -618,7 +615,6 @@ export default function Projects() {
 
       <style>{`
         .proj-row:hover .proj-title {
-          font-style: italic;
           color: var(--accent) !important;
         }
       `}</style>

@@ -191,14 +191,14 @@ export default function Hero() {
         {/* Monumental name */}
         <h1 style={{
           fontFamily:    'var(--font-display)',
-          fontWeight:    800,
+          fontWeight:    600,
           fontSize:      'clamp(76px, 13vw, 190px)',
           lineHeight:    0.92,
           letterSpacing: '0.01em',
           marginBottom:  '36px',
         }}>
-          <RevealLine text="DEV"   delay={0.35} className="outline-text" />
-          <RevealLine text="PATEL" delay={0.6}  className="gold-text" />
+          <RevealLine text="DEV"   delay={0.35} style={{ color: 'var(--heading)' }} />
+          <RevealLine text="PATEL" delay={0.6}  style={{ color: 'var(--accent)' }} />
         </h1>
 
         {/* Typing role */}
@@ -209,7 +209,7 @@ export default function Hero() {
           style={{
             fontFamily:   'var(--font-mono)',
             fontSize:     'clamp(14px, 1.6vw, 19px)',
-            color:        'var(--subtext)',
+            color:        'var(--text)',
             minHeight:    '28px',
             marginBottom: '28px',
             letterSpacing:'0.04em',
@@ -234,10 +234,10 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 1.55, duration: 0.7 }}
           style={{
-            fontSize:     '16px',
-            color:        'var(--subtext)',
-            lineHeight:   1.8,
-            fontWeight:   300,
+            fontSize:     '17px',
+            color:        'var(--text)',
+            lineHeight:   1.75,
+            fontWeight:   400,
             maxWidth:     '520px',
             marginBottom: '44px',
           }}
@@ -259,7 +259,7 @@ export default function Hero() {
               style={{
                 fontFamily:    'var(--font-body)',
                 fontSize:      '13px',
-                fontWeight:    700,
+                fontWeight:    600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 color:         'var(--bg)',
@@ -282,7 +282,7 @@ export default function Hero() {
               style={{
                 fontFamily:    'var(--font-body)',
                 fontSize:      '13px',
-                fontWeight:    700,
+                fontWeight:    600,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
                 color:         'var(--heading)',
@@ -358,7 +358,7 @@ export default function Hero() {
             </div>
             <div style={{
               fontFamily:    'var(--font-mono)',
-              fontSize:      '9px',
+              fontSize:      '11px',
               color:         'var(--muted)',
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
@@ -388,7 +388,7 @@ export default function Hero() {
               {marqueeItems.map((item) => (
                 <span key={copy + item} style={{
                   fontFamily:    'var(--font-mono)',
-                  fontSize:      '10px',
+                  fontSize:      '11px',
                   textTransform: 'uppercase',
                   letterSpacing: '0.3em',
                   padding:       '13px 0',
@@ -396,7 +396,7 @@ export default function Hero() {
                   alignItems:    'center',
                 }}>
                   <span style={{ color: 'var(--muted)', padding: '0 32px' }}>{item}</span>
-                  <span style={{ color: 'var(--accent)', fontSize: '8px', opacity: 0.7 }}>✦</span>
+                  <span style={{ color: 'var(--accent)', fontSize: '11px', opacity: 0.7 }}>✦</span>
                 </span>
               ))}
             </div>

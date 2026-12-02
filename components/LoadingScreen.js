@@ -46,7 +46,7 @@ function BarLine({ text }) {
         </div>
         <span style={{
           fontFamily:    'var(--font-mono)',
-          fontSize:      '10px',
+          fontSize:      '11px',
           color:         'var(--accent)',
           minWidth:      '34px',
           textAlign:     'right',
@@ -97,9 +97,8 @@ export default function LoadingScreen() {
           if (line.type === 'header') return (
             <div key={line.id} style={{
               fontFamily:    'var(--font-display)',
-              fontStyle:     'italic',
               fontSize:      'clamp(20px, 3.5vw, 30px)',
-              fontWeight:    700,
+              fontWeight:    600,
               color:         'var(--accent)',
               letterSpacing: '0.04em',
               marginBottom:  '32px',
@@ -112,7 +111,7 @@ export default function LoadingScreen() {
             <div key={line.id} style={{
               fontFamily:    'var(--font-mono)',
               fontSize:      '12px',
-              color:         'var(--subtext)',
+              color:         'var(--text)',
               letterSpacing: '0.06em',
               marginBottom:  '18px',
               animation:     'bootIn 0.3s ease',

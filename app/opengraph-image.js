@@ -16,23 +16,23 @@ export default function OpengraphImage() {
           flexDirection: 'column',
           justifyContent: 'space-between',
           padding: '72px 80px',
-          background: '#F4EEE1',
-          color: '#1A1712',
+          background: '#0A0908',
+          color: '#F4EFE3',
           fontFamily: 'serif',
         }}
       >
-        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#8F6E0D', fontFamily: 'monospace' }}>
+        <div style={{ display: 'flex', fontSize: 26, letterSpacing: 6, color: '#D4AF37', fontFamily: 'monospace' }}>
           {'PATELDEV.CA  ·  TORONTO, CANADA'}
         </div>
         <div style={{ display: 'flex', flexDirection: 'column' }}>
-          <div style={{ display: 'flex', fontSize: 150, fontWeight: 700, lineHeight: 1, color: '#8F6E0D' }}>
+          <div style={{ display: 'flex', fontSize: 150, fontWeight: 700, lineHeight: 1, color: '#D4AF37' }}>
             Dev Patel
           </div>
           <div style={{ display: 'flex', fontSize: 44, marginTop: 28 }}>
             Full Stack Developer — MERN · Spring Boot · AI
           </div>
         </div>
-        <div style={{ display: 'flex', fontSize: 26, color: '#5C554A', fontFamily: 'monospace' }}>
+        <div style={{ display: 'flex', fontSize: 26, color: '#8A8068', fontFamily: 'monospace' }}>
           {'Open to full-stack & backend roles'}
         </div>
       </div>

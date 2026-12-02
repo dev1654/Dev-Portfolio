@@ -55,7 +55,7 @@ export default function KonamiEgg() {
       <div style={{
         fontFamily:             'var(--font-display)',
         fontSize:               'clamp(44px, 10vw, 110px)',
-        fontWeight:             800,
+        fontWeight:             600,
         lineHeight:             1,
         textAlign:              'center',
         marginBottom:           '28px',
@@ -73,7 +73,7 @@ export default function KonamiEgg() {
       <div style={{
         fontFamily:    'var(--font-mono)',
         fontSize:      'clamp(11px, 1.4vw, 14px)',
-        color:         'var(--subtext)',
+        color:         'var(--text)',
         letterSpacing: '0.22em',
         textTransform: 'uppercase',
         marginBottom:  '48px',
@@ -83,7 +83,7 @@ export default function KonamiEgg() {
 
       <div style={{
         fontFamily:    'var(--font-mono)',
-        fontSize:      '10px',
+        fontSize:      '11px',
         color:         'var(--muted)',
         letterSpacing: '0.12em',
         opacity:       0.5,
